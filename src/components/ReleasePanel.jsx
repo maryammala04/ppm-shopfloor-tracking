@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { getProductionOrder, releaseProductionOrder } from '../api'
 import { customers, todayIso } from '../format'
 
@@ -7,6 +7,10 @@ export default function ReleasePanel({ poId, onDone, onCancel, onError }) {
   const [po, setPo] = useState(null)
   const [releaseDate, setReleaseDate] = useState(todayIso())
   const [saving, setSaving] = useState(false)
+  const headingRef = useRef(null)
+
+  // Accessibility: move keyboard/screen-reader focus to the panel when it opens (WCAG 2.4.3)
+  useEffect(() => { headingRef.current?.focus() }, [poId])
 
   useEffect(() => {
     getProductionOrder(poId).then(setPo).catch((e) => onError(e.message))
@@ -28,7 +32,7 @@ export default function ReleasePanel({ poId, onDone, onCancel, onError }) {
 
   return (
     <section className="card release" aria-labelledby="release-h">
-      <h2 id="release-h">Release Production Order {poId}</h2>
+      <h2 id="release-h" ref={headingRef} tabIndex={-1}>Release Production Order {poId}</h2>
       {!po ? <p className="hint">Loading…</p> : (
         <form onSubmit={confirm}>
           <dl className="grid">

@@ -110,9 +110,11 @@ export default function OrdersScreen({ onOpenItem, onNotice, onError }) {
                       <td><span className={`badge ${toneFor(o.order_status)}`}>{o.order_status}</span></td>
                       <td className="actions">
                         {o.order_status === 'Planned' ? (
-                          <button className="small" onClick={() => setReleasing(o.production_order_id)}>Release</button>
+                          <button className="small" aria-label={`Release production order ${o.production_order_id}`}
+                            onClick={() => setReleasing(o.production_order_id)}>Release</button>
                         ) : (
                           <button className="small secondary" aria-expanded={openPo === o.production_order_id}
+                            aria-label={`${openPo === o.production_order_id ? 'Hide' : 'Show'} units for ${o.production_order_id}`}
                             onClick={() => toggleUnits(o.production_order_id)}>
                             {openPo === o.production_order_id ? 'Hide units' : 'Units'}
                           </button>
